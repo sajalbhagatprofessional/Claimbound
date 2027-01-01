@@ -41,7 +41,7 @@ Milestone 2 can start before these are finished.
   connection; a compressed file that expands past 10 MB stops; a blocked page is never retried._
 - [x] **2.6 Extraction.** Write HTML, PDF and plain-text extractors that run in a separate process.
   _Test: saved sample pages; a broken PDF and one that never finishes both fail cleanly._
-- [ ] **2.7 Model adapters.** Write the OpenAI-format and Anthropic adapters, and `structured.py`,
+- [x] **2.7 Model adapters.** Write the OpenAI-format and Anthropic adapters, and `structured.py`,
   from section 9. Read each provider's current documentation first.
   _Test: recorded replies for every error type; JSON inside code fences, after `<think>` text, cut
   short, or with the wrong fields; keys never appear in an error._

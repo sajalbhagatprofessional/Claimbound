@@ -30,7 +30,7 @@ Milestone 2 can start before these are finished.
   _Test: curly quotes, ligatures, line breaks, non-breaking spaces, soft hyphens, accents, emoji and
   text in other scripts; changed words, changed case and "..." all fail; for 1,000 random passages,
   the stored quote is exactly the saved text at the stored positions._
-- [ ] **2.4 Number check.** Write the comparison from section 7.
+- [x] **2.4 Number check.** Write the comparison from section 7.
   _Test: 1,200 and 1200 match; 12% and 21% don't; "twelve" and 12 match; dates in different formats
   give `not_sure` unless they are plainly the same._
 - [ ] **2.5 Network guard and fetching.** Write `netguard.py`, `robots.py` and `http.py` from

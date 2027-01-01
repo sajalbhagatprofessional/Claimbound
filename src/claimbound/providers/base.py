@@ -18,6 +18,7 @@ from claimbound.errors import (
     RequestRejected,
     TemporaryFailure,
 )
+from claimbound.redaction import redact
 from claimbound.types import ModelReply, ModelRequest
 
 STRUCTURED_FORMATS = ("json_schema", "json_object", "plain")
@@ -37,14 +38,6 @@ class StructuredProvider(Protocol):
     async def complete_with_format(
         self, model: str, request: ModelRequest, output_format: str
     ) -> ModelReply: ...
-
-
-def redact(text: str, *secrets: str) -> str:
-    """Remove every known key from text before it can reach an error or log."""
-    for secret in secrets:
-        if secret:
-            text = text.replace(secret, "[redacted]")
-    return text
 
 
 def snippet(text: str, limit: int = 400) -> str:

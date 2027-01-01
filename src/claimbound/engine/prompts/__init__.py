@@ -11,7 +11,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-from claimbound.engine.prompts.schemas import CHECK_SCHEMA, PLAN_SCHEMA, READ_SCHEMA
+from claimbound.engine.prompts.schemas import (
+    CHECK_SCHEMA,
+    DRAFT_SCHEMA,
+    PLAN_SCHEMA,
+    READ_SCHEMA,
+    WRITE_SCHEMA,
+)
 
 _PROMPT_DIR = Path(__file__).parent
 
@@ -19,10 +25,14 @@ SHARED_RULES = (_PROMPT_DIR / "shared.txt").read_text(encoding="utf-8").strip()
 _PLAN_TEMPLATE = (_PROMPT_DIR / "plan_v1.txt").read_text(encoding="utf-8").strip()
 _READ_TEMPLATE = (_PROMPT_DIR / "read_v1.txt").read_text(encoding="utf-8").strip()
 _CHECK_TEMPLATE = (_PROMPT_DIR / "check_v1.txt").read_text(encoding="utf-8").strip()
+_WRITE_TEMPLATE = (_PROMPT_DIR / "write_v1.txt").read_text(encoding="utf-8").strip()
+_DRAFT_RULE = 'Answer "opinion" for a sentence that states no checkable fact.'
 
 PLAN_PROMPT_VERSION = "plan-v1"
 READ_PROMPT_VERSION = "read-v1"
 CHECK_PROMPT_VERSION = "check-v1"
+WRITE_PROMPT_VERSION = "write-v1"
+DRAFT_PROMPT_VERSION = "draft-v1"
 
 _PAGE_TAG_PREFIX = re.compile(r"(?i)</?page")
 
@@ -79,16 +89,45 @@ def check_prompt(*, items: str) -> tuple[str, str]:
     return SHARED_RULES, _CHECK_TEMPLATE.format(items=page_safe(items))
 
 
+def write_prompt(
+    *,
+    question: str,
+    style: str,
+    gaps: str,
+    claims: str,
+) -> tuple[str, str]:
+    """Return (system, user) for writing the optional report."""
+    user = _WRITE_TEMPLATE.format(
+        question=question,
+        style=style,
+        gaps=page_safe(gaps),
+        claims=page_safe(claims),
+    )
+    return SHARED_RULES, user
+
+
+def draft_prompt(*, items: str) -> tuple[str, str]:
+    """Return (system, user) for checking the sentences of a draft."""
+    user = _CHECK_TEMPLATE.format(items=page_safe(items)) + "\n" + _DRAFT_RULE
+    return SHARED_RULES, user
+
+
 __all__ = [
     "CHECK_PROMPT_VERSION",
     "CHECK_SCHEMA",
+    "DRAFT_PROMPT_VERSION",
+    "DRAFT_SCHEMA",
     "PLAN_PROMPT_VERSION",
     "PLAN_SCHEMA",
     "READ_PROMPT_VERSION",
     "READ_SCHEMA",
     "SHARED_RULES",
+    "WRITE_PROMPT_VERSION",
+    "WRITE_SCHEMA",
     "check_prompt",
+    "draft_prompt",
     "page_safe",
     "plan_prompt",
     "read_prompt",
+    "write_prompt",
 ]

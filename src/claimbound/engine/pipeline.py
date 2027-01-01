@@ -151,7 +151,7 @@ class _BudgetedModel:
         return reply
 
 
-async def _ask_structured(
+async def ask_structured(
     role: RoleModel,
     budget: Budget,
     run_id: str,
@@ -462,7 +462,7 @@ async def run_quick(store: Store, run_id: str, services: PipelineServices) -> No
         max_subquestions=1,
     )
     try:
-        planned = await _ask_structured(
+        planned = await ask_structured(
             services.planner, budget, run_id, plan_job, memory, system, user, PLAN_SCHEMA
         )
     except (StructuredError, ProviderError, BudgetError) as exc:
@@ -685,7 +685,7 @@ async def run_quick(store: Store, run_id: str, services: PipelineServices) -> No
                 section=section,
             )
             try:
-                read_reply = await _ask_structured(
+                read_reply = await ask_structured(
                     services.reader, budget, run_id, read_job, memory, system, user, READ_SCHEMA
                 )
             except (StructuredError, ProviderError, BudgetError) as exc:
@@ -783,7 +783,7 @@ async def run_quick(store: Store, run_id: str, services: PipelineServices) -> No
                 ]
                 system, user = check_prompt(items="\n\n".join(lines))
                 try:
-                    checked = await _ask_structured(
+                    checked = await ask_structured(
                         services.checker,
                         budget,
                         run_id,
@@ -897,4 +897,4 @@ async def run_quick(store: Store, run_id: str, services: PipelineServices) -> No
     store.add_event(run_id, "run_done", {"stop_reason": stop_reason, "round": 1})
 
 
-__all__ = ["PipelineServices", "RoleModel", "run_quick"]
+__all__ = ["PipelineServices", "RoleModel", "ask_structured", "run_quick"]

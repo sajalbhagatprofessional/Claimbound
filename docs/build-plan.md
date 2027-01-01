@@ -55,7 +55,7 @@ Milestone 2 can start before these are finished.
   Use the drafts in [prompts.md](prompts.md).
   _Test: a full run with recorded pages and scripted replies; every claim in the result passes an
   independent re-check of its quote against the saved page._
-- [ ] **2.11 Results and report.** Write `results.py` and `report.py` from section 12.
+- [x] **2.11 Results and report.** Write `results.py` and `report.py` from section 12.
   _Test: a URL or evidence ID invented by the writer never reaches the output._
 - [ ] **2.12 Command line.** Add `setup`, `doctor`, `ask` and `delete`, and settings from section
   13.

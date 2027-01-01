@@ -1,0 +1,16 @@
+Write a report that answers the question, using only the evidence below.
+
+Question: {question}
+Style: {style}
+Unanswered sub-questions: {gaps}
+
+<page>
+{claims}
+</page>
+
+- Start with the answer.
+- End every factual sentence with the evidence that proves it, like [E12] or [E12][E15].
+- Don't add facts, links or sources.
+- Where sources disagree, give both sides.
+- Say when something rests on a single source or only on user posts.
+- Finish with what couldn't be answered. Don't guess.

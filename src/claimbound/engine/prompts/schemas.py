@@ -1,5 +1,7 @@
 """JSON schemas for model replies, copied from docs/prompts.md."""
 
+import copy
+
 PLAN_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
@@ -72,4 +74,20 @@ CHECK_SCHEMA = {
     },
 }
 
-__all__ = ["CHECK_SCHEMA", "PLAN_SCHEMA", "READ_SCHEMA"]
+WRITE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["report"],
+    "properties": {"report": {"type": "string"}},
+}
+
+DRAFT_SCHEMA = copy.deepcopy(CHECK_SCHEMA)
+DRAFT_SCHEMA["properties"]["judgments"]["items"]["properties"]["judgment"]["enum"] = [
+    "supports",
+    "contradicts",
+    "unrelated",
+    "not_sure",
+    "opinion",
+]
+
+__all__ = ["CHECK_SCHEMA", "DRAFT_SCHEMA", "PLAN_SCHEMA", "READ_SCHEMA", "WRITE_SCHEMA"]

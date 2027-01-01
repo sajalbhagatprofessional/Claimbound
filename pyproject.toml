@@ -22,6 +22,7 @@ Repository = "https://github.com/sajalbhagatprofessional/Claimbound"
 Issues = "https://github.com/sajalbhagatprofessional/Claimbound/issues"
 
 [project.scripts]
+claimbound = "claimbound.cli:main"
 claimbound-bench = "claimbound.bench.cli:main"
 
 [dependency-groups]

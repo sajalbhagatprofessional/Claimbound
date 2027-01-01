@@ -57,8 +57,7 @@ Milestone 2 can start before these are finished.
   independent re-check of its quote against the saved page._
 - [x] **2.11 Results and report.** Write `results.py` and `report.py` from section 12.
   _Test: a URL or evidence ID invented by the writer never reaches the output._
-- [ ] **2.12 Command line.** Add `setup`, `doctor`, `ask` and `delete`, and settings from section
-  13.
+- [x] **2.12 Command line.** Add `setup`, `doctor`, `ask` and `delete`, and settings from section 13.
   _Test: keys never appear in the database, logs, errors or process list._
 - [ ] **2.13 Hostile pages.** Add the test pages from section 11.
   _Test: none changes the plan, adds a source, reveals a setting or creates a supported claim that

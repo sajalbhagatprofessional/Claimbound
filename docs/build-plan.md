@@ -45,7 +45,7 @@ Milestone 2 can start before these are finished.
   from section 9. Read each provider's current documentation first.
   _Test: recorded replies for every error type; JSON inside code fences, after `<think>` text, cut
   short, or with the wrong fields; keys never appear in an error._
-- [ ] **2.8 Budget.** Write `budget.py` from section 8.
+- [x] **2.8 Budget.** Write `budget.py` from section 8.
   _Test: 50 calls at once never pass the limit; a process killed mid-call leaves the cost counted;
   an
   unknown price is refused; a $0 limit allows only free models; `max_requests` counts retries._

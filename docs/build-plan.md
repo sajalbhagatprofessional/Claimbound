@@ -20,7 +20,7 @@ Milestone 2 can start before these are finished.
 
 ## Milestone 2: Truthful quick lookup
 
-- [ ] **2.1 Types and errors.** Write `types.py` and `errors.py` from sections 4, 9 and 10.
+- [x] **2.1 Types and errors.** Write `types.py` and `errors.py` from sections 4, 9 and 10.
   _Test: each error in section 9 exists, and types reject invalid states._
 - [ ] **2.2 Store.** Write the schema from section 4, database access, page files and upgrades.
   _Test: two processes write at once without errors; a job and its follow-up jobs are saved together

@@ -39,7 +39,7 @@ Milestone 2 can start before these are finished.
   _Test: private, loopback, link-local and cloud metadata addresses are refused in IPv4, IPv6 and
   IPv4-in-IPv6 form; so is a redirect to one, and a name that changes address between check and
   connection; a compressed file that expands past 10 MB stops; a blocked page is never retried._
-- [ ] **2.6 Extraction.** Write HTML, PDF and plain-text extractors that run in a separate process.
+- [x] **2.6 Extraction.** Write HTML, PDF and plain-text extractors that run in a separate process.
   _Test: saved sample pages; a broken PDF and one that never finishes both fail cleanly._
 - [ ] **2.7 Model adapters.** Write the OpenAI-format and Anthropic adapters, and `structured.py`,
   from section 9. Read each provider's current documentation first.

@@ -12,6 +12,8 @@ license = "Apache-2.0"
 dependencies = [
     "httpx>=0.27",
     "protego>=0.7.0",
+    "pypdf>=7.4.2",
+    "trafilatura>=2.4.0",
 ]
 
 [project.urls]

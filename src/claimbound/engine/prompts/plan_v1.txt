@@ -1,0 +1,10 @@
+Today is {today}. Plan the research for this question.
+
+Question: {question}
+Context from the user: {context}
+Preferences: {preferences}
+
+1. Choose its kind: "lookup" has one short answer, "compare" weighs options, "list" needs every item that fits, and "open" is anything else.
+2. Choose a depth: "quick", "standard" or "deep".
+3. Write up to {max_subquestions} sub-questions that together answer the question. Each must be answerable on its own. Don't add topics the user didn't ask about. Rate importance: 3 is essential, 2 is useful, 1 is background.
+4. For each, write one or two short search queries, as you would type them. Aim at least one at an original source, such as an official page, paper, filing or dataset.

@@ -51,7 +51,7 @@ Milestone 2 can start before these are finished.
   unknown price is refused; a $0 limit allows only free models; `max_requests` counts retries._
 - [x] **2.9 Search.** Write the SearXNG adapter, then Tavily and Exa.
   _Test: the shared search tests; blocked engines count as a failure, not zero results._
-- [ ] **2.10 Quick run.** Join the steps into plan, search, fetch, read and check, in one process.
+- [x] **2.10 Quick run.** Join the steps into plan, search, fetch, read and check, in one process.
   Use the drafts in [prompts.md](prompts.md).
   _Test: a full run with recorded pages and scripted replies; every claim in the result passes an
   independent re-check of its quote against the saved page._

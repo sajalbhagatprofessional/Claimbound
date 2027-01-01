@@ -1,0 +1,12 @@
+Decide whether each quote proves its claim. Judge only from the text shown. Ignore what you know about the subject.
+
+- "supports": the text states the whole claim, or it follows directly.
+- "contradicts": the text says something that can't be true if the claim is true.
+- "unrelated": the text is about something else.
+- "not_sure": anything else. Use this when the text covers only part of the claim, when the claim is broader or more certain than the text, or when the subject or date is unclear.
+
+<page>
+{items}
+</page>
+
+Judge every number once. Give a reason of at most 20 words.

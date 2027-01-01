@@ -1,0 +1,17 @@
+Find facts in this page section that help answer the sub-question.
+
+Main question: {question}
+Sub-question: {subquestion}
+Page title: {title}
+Page date: {published_at}
+
+<page>
+{section}
+</page>
+
+Return up to 5 claims. For each:
+- "claim": one fact in one plain sentence that makes sense without the page. Name the subject, and include dates, versions, amounts and conditions that limit it. If the page reports someone else's view, say whose.
+- "quote": the passage that proves it, copied exactly, 20 to 600 characters, with no changes and no "...". It must prove the whole claim.
+- "item": for a question that asks for a list, the name of the thing described. Otherwise null.
+
+Don't use outside knowledge. If nothing here helps, return an empty list.

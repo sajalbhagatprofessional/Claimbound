@@ -25,7 +25,7 @@ Milestone 2 can start before these are finished.
 - [x] **2.2 Store.** Write the schema from section 4, database access, page files and upgrades.
   _Test: two processes write at once without errors; a job and its follow-up jobs are saved together
   or not at all; page files have private permissions._
-- [ ] **2.3 Quote matching.** Write `evidence/quotes.py` from section 7. This is the most important
+- [x] **2.3 Quote matching.** Write `evidence/quotes.py` from section 7. This is the most important
   file in the project.
   _Test: curly quotes, ligatures, line breaks, non-breaking spaces, soft hyphens, accents, emoji and
   text in other scripts; changed words, changed case and "..." all fail; for 1,000 random passages,

@@ -59,10 +59,10 @@ Milestone 2 can start before these are finished.
   _Test: a URL or evidence ID invented by the writer never reaches the output._
 - [x] **2.12 Command line.** Add `setup`, `doctor`, `ask` and `delete`, and settings from section 13.
   _Test: keys never appear in the database, logs, errors or process list._
-- [ ] **2.13 Hostile pages.** Add the test pages from section 11.
+- [x] **2.13 Hostile pages.** Add the test pages from section 11.
   _Test: none changes the plan, adds a source, reveals a setting or creates a supported claim that
   the page doesn't state._
-- [ ] **2.14 Bench adapter.** Add `bench/adapters/run_claimbound.py`.
+- [x] **2.14 Bench adapter.** Add `bench/adapters/run_claimbound.py`.
   _Test: it follows the adapter contract in `bench/README.md`._
 - [ ] **2.15 Person.** Run 50 quick questions with a real model. Check that there are no invented
   links or quotes, and hand-check 50 verdicts. Then do the milestone 2 checkpoint in the

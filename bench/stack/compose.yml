@@ -1,0 +1,60 @@
+# The search service and the BeHive server used by bench/baseline.sh.
+# Ports are open only to this computer, even on a server with a public address.
+name: claimbound-bench
+services:
+  searxng:
+    image: searxng/searxng:2026.12.29-66aa12c6f
+    ports: ["127.0.0.1:8890:8080"]
+    environment:
+      SEARXNG_SECRET: ${STACK_SECRET:?}
+      GRANIAN_HOST: 0.0.0.0 # its default fails on machines without IPv6
+    volumes: ["./searxng/settings.yml:/etc/searxng/settings.yml:ro"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      retries: 24
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: behive
+      POSTGRES_DB: behive
+      POSTGRES_PASSWORD: ${STACK_SECRET:?}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "behive", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 24
+    restart: unless-stopped
+
+  behive:
+    build:
+      context: .
+      dockerfile: Dockerfile.behive
+    ports: ["127.0.0.1:8091:8091"]
+    environment:
+      BEHIVE_BACKEND: postgres
+      BEHIVE_DB_URL: postgresql://behive:${STACK_SECRET}@db:5432/behive
+      BEHIVE_API_KEY: ${STACK_SECRET}
+      BEHIVE_MODEL: openai/${MODEL:?}
+      BEHIVE_LLM_TIMEOUT: "180" # its default of 25 seconds is too short for free models
+      BEHIVE_MAX_CONCURRENT: "1"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?}
+      OPENAI_API_BASE: ${OPENAI_BASE_URL:?}
+      SEARXNG_URL: http://searxng:8080
+    extra_hosts: # relays it would use to get around blocks and paywalls
+      - "r.jina.ai:127.0.0.1"
+      - "archive.ph:127.0.0.1"
+      - "web.archive.org:127.0.0.1"
+    depends_on:
+      db: {condition: service_healthy}
+      searxng: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8091/health')"]
+      interval: 5s
+      retries: 24
+    restart: unless-stopped
+
+volumes:
+  db:

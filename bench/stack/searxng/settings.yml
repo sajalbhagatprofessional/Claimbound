@@ -1,0 +1,6 @@
+# JSON output is off by default, and research tools need it.
+use_default_settings: true
+search:
+  formats: [html, json]
+server:
+  limiter: false # only this computer can reach it

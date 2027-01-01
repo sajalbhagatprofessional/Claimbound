@@ -1,0 +1,24 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected and the full error. Remove any API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Version and system
+      placeholder: Commit abc1234, Python 3.12, Ubuntu on WSL
+    validations:
+      required: true

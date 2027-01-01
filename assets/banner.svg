@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Claimbound: research your agent can prove">
+  <rect width="1200" height="300" rx="16" fill="#14213d"/>
+  <g fill="none" stroke="#fca311" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 92H86v116h32"/>
+    <path d="M202 92h32v116h-32"/>
+    <path d="M132 152l20 20 38-44"/>
+  </g>
+  <text x="290" y="152" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="700">Claimbound</text>
+  <text x="294" y="206" fill="#d5dbe8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30">Research for AI agents, with every claim tied to its source</text>
+</svg>

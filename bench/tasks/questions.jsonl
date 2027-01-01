@@ -1,0 +1,8 @@
+{"id": "tables", "domain": "Technology", "problem": "For a three-person data team, how do Apache Iceberg and Delta Lake compare on upkeep after a year of real use?"}
+{"id": "visa-rules", "domain": "Law", "problem": "Which US rules on STEM OPT and H-1B changed in 2026, and which are in force, proposed or blocked?"}
+{"id": "creatine", "domain": "Medicine", "problem": "Does creatine improve thinking or memory in healthy adults, and how strong is the evidence?"}
+{"id": "tool-list", "domain": "Technology", "problem": "List every open-source deep research tool released or updated in the last 90 days, with its license and MCP support."}
+{"id": "reproduced", "domain": "Technology", "problem": "Which 2026 deep research benchmark claims have been reproduced by someone other than the vendor?"}
+{"id": "heat-pump", "domain": "Shopping", "problem": "What would replacing a gas furnace with a heat pump cost in eastern Pennsylvania, after rebates still available today?"}
+{"id": "filing-risks", "domain": "Finance", "problem": "What are the three biggest risks in Snowflake's latest annual filing, and what changed from the year before?"}
+{"id": "python-version", "domain": "Quick lookup", "problem": "What is the current stable Python version, and when does its support end?"}

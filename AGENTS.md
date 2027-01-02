@@ -1,7 +1,11 @@
 # Instructions for coding agents
 
 Claimbound is a research engine that AI agents call. It returns claims tied to exact quotes from
-pages it fetched. Only the test bench in `src/claimbound/bench/` exists so far.
+pages it fetched. The test bench (`src/claimbound/bench/`) and the milestone 2 quick-lookup
+engine (steps 2.1-2.14: store, quote matching, fetching, providers, budget, search, quick run,
+results, CLI, hostile-page tests, bench adapter) are built. What remains in milestone 2 is step
+2.15, a person step that needs real keys. Deep research (milestone 3) starts only after the
+milestone 2 checkpoint in `docs/roadmap.md` passes.
 
 ## Before you write code
 

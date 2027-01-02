@@ -290,7 +290,9 @@ class HttpProvider:
             raise ValueError("base_url must not be empty")
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
-        self._client = httpx.AsyncClient(transport=transport, timeout=None)
+        # Ignore env proxies: keys go only to the chosen provider, and a
+        # malformed proxy variable must not crash startup (architecture section 10).
+        self._client = httpx.AsyncClient(transport=transport, timeout=None, trust_env=False)
 
     async def aclose(self) -> None:
         await self._client.aclose()

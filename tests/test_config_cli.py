@@ -172,6 +172,24 @@ def test_build_runtime_builds_roles_search_and_fetcher_without_exposing_keys(tmp
         asyncio.run(cli._close_runtime(runtime))
 
 
+def test_runtime_ignores_proxy_environment(tmp_path, monkeypatch):
+    # A malformed proxy variable in the environment must not crash startup,
+    # and provider/search traffic must not be routed through an env proxy:
+    # keys go only to the chosen provider and a local SearXNG stays local.
+    for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY"):
+        monkeypatch.setenv(name, "http://[::1")
+        monkeypatch.setenv(name.lower(), "http://[::1")
+    env = _env(tmp_path)
+    config = load_config(environ=env)
+    secrets = load_secrets(config, environ=env)
+    runtime = build_runtime(config, secrets, environ=env)
+    try:
+        assert runtime.services.planner.model_id == "provider/free-model"
+        assert runtime.services.search.service_name == "SearXNG"
+    finally:
+        asyncio.run(cli._close_runtime(runtime))
+
+
 def test_write_keys_file_updates_one_key_with_private_permissions(tmp_path):
     target = tmp_path / "keys.env"
     cli._write_keys_file(target, "FIRST_KEY", "one")

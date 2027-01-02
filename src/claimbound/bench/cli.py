@@ -159,7 +159,9 @@ def cmd_grade(args: argparse.Namespace) -> None:
 
 def cmd_links(args: argparse.Namespace) -> None:
     found: dict[str, str] = {}
-    with httpx.Client(timeout=20, headers={"User-Agent": "claimbound-bench"}) as client:
+    with httpx.Client(
+        timeout=20, trust_env=False, headers={"User-Agent": "claimbound-bench"}
+    ) as client:
         for run in _runs(args.results):
             for url in find_urls(run.get("report") or ""):
                 if url not in found:

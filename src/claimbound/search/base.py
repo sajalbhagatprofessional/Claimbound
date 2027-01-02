@@ -158,9 +158,12 @@ class SearchHttpClient:
         self._api_key = api_key or ""
         self.price_micros = price_micros
         self._timeout_seconds = float(timeout_seconds)
+        # Ignore env proxies: a local SearXNG must stay local, and search
+        # keys go only to the chosen service (architecture section 10).
         self._client = httpx.AsyncClient(
             transport=transport,
             timeout=None,
+            trust_env=False,
             headers={"User-Agent": USER_AGENT},
         )
 

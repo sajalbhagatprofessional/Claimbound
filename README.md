@@ -14,8 +14,11 @@ agent sends a question with a limit on money and time. Claimbound does the searc
 reading, then returns claims with the exact quotes that support them.
 
 > [!IMPORTANT]
-> **Claimbound can't do research yet.** The [test bench](bench/README.md) works today. The
-> engine described below is the design we are building, one tested milestone at a time.
+> **Early development.** The [test bench](bench/README.md) and the quick-lookup engine
+> (`claimbound ask`, one worker, exact quotes, spending limits) are built and tested. The
+> quick lookup has not yet been proven with a real model: that check (50 questions, no
+> invented links or quotes, hand-checked verdicts) is the next step, and deep research,
+> the MCP connection and a public release come after it, one tested milestone at a time.
 
 ## Why it exists
 
@@ -63,10 +66,9 @@ flowchart TB
 The [architecture](docs/architecture.md) is the full design. The [build plan](docs/build-plan.md)
 splits it into small steps, each with its test.
 
-## Try the test bench
+## Try it
 
-The bench runs different research tools on the same questions and scores them the same way. You
-need Linux, macOS or Windows with WSL, plus [uv](https://docs.astral.sh/uv/).
+You need Linux, macOS or Windows with WSL, plus [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/sajalbhagatprofessional/Claimbound.git
@@ -75,12 +77,27 @@ uv sync
 uv run pytest
 ```
 
+To run a quick lookup with your own model key:
+
+```bash
+uv run claimbound setup    # choose a provider, model and search; paste the key when asked
+uv run claimbound doctor   # test the settings, key, model and search
+uv run claimbound ask "What is the current stable Python version?"
+```
+
+Setup writes `~/.config/claimbound/config.toml` and saves the key in
+`~/.config/claimbound/keys.env`, readable only by you. The key is never stored in the
+database, logs or reports. Search can be a local [SearXNG](https://docs.searxng.org/)
+(no key) or Tavily/Exa with their own key.
+
+The bench runs different research tools on the same questions and scores them the same way.
 The [test bench guide](bench/README.md) shows how to test a research tool with your own keys.
 
 ## Roadmap
 
 - [ ] **1. Test bench.** Built. Baseline scores for other tools come next.
-- [ ] **2. Truthful quick lookup.** One worker, real pages and exact quotes.
+- [ ] **2. Truthful quick lookup.** Built; the real-model proof comes next. One worker,
+  real pages and exact quotes.
 - [ ] **3. Deep research.** Parallel workers, gap tracking, spending limits and recovery.
 - [ ] **4. Agent connection.** MCP tools, draft checking and a skill for agents.
 - [ ] **5. Release 0.1.** One-command install and published results.

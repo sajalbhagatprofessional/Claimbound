@@ -54,7 +54,10 @@ class ChatModel:
         self._sleep = sleep
         self._clock = clock
         self._http = httpx.Client(
-            headers={"Authorization": f"Bearer {api_key}"}, timeout=180, transport=transport
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=180,
+            transport=transport,
+            trust_env=False,
         )
 
     def _count_request(self) -> None:

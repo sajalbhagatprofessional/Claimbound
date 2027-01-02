@@ -68,21 +68,25 @@ import sys
 import httpx
 
 base, model = os.environ["OPENAI_BASE_URL"].rstrip("/"), os.environ["MODEL"]
-reply = httpx.post(
-    f"{base}/chat/completions",
-    headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
-    json={"model": model, "messages": [{"role": "user", "content": "Reply with OK."}]},
-    timeout=180,
-)
+# trust_env=False: the key goes only to the chosen provider, and the
+# local search check below must not be sent through an env proxy.
+with httpx.Client(trust_env=False) as client:
+    reply = client.post(
+        f"{base}/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
+        json={"model": model, "messages": [{"role": "user", "content": "Reply with OK."}]},
+        timeout=180,
+    )
 if reply.status_code != 200:
     sys.exit(f"model: {model} answered with error {reply.status_code}: {reply.text[:300]}")
 print(f"model: {model} works")
 
-search = httpx.get(
-    "http://127.0.0.1:8890/search",
-    params={"q": "python release schedule", "format": "json"},
-    timeout=60,
-)
+with httpx.Client(trust_env=False) as client:
+    search = client.get(
+        "http://127.0.0.1:8890/search",
+        params={"q": "python release schedule", "format": "json"},
+        timeout=60,
+    )
 search.raise_for_status()
 found = search.json()
 if not found["results"]:

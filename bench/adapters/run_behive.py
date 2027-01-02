@@ -33,6 +33,7 @@ client = httpx.Client(
     base_url=os.environ.get("BEHIVE_API_URL", "http://127.0.0.1:8091"),
     headers={"X-API-Key": key} if key else {},
     timeout=60,
+    trust_env=False,
 )
 
 
